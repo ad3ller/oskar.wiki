@@ -16,26 +16,3 @@ When a run is started, _sequencer.vi_ reads an json file that stipulates each co
 At the start of the run an HDF5 file is created [YYYY]/[mm]/[dd]/[RID]/[RID]_raw.h5. This file is populated with groups that each correspond to one particular configuration of VARS, identified by the SQUID. The VARS are recorded in the group's attributes and datasets acquired during each measurement are saved inside the HDF5 group folder.
 
 The json sequence files (*.jsq) can be written to systematically cover large parameter spaces using _modder.vi_ or _scan.vi_.
-
-### Docs
-
-* [Introduction](https://github.com/ad3ller/oskar_15/wiki/Introduction)
-* [Sequencer.vi](https://github.com/ad3ller/oskar_15/wiki/Sequencer.vi)
-  * [Overview](https://github.com/ad3ller/oskar_15/wiki/Sequencer.vi#overview)
-  * [Sequence files](https://github.com/ad3ller/oskar_15/wiki/Sequencer.vi#sequence-files)
-  * [Running sequences](https://github.com/ad3ller/oskar_15/wiki/Sequencer.vi#running-sequences)
-  * [Saving data](https://github.com/ad3ller/oskar_15/wiki/Sequencer.vi#saving-data)
-* [VARS](https://github.com/ad3ller/oskar_15/wiki/VARS)
-  * [The principle](https://github.com/ad3ller/oskar_15/wiki/VARS#the-principle)
-  * [The reality](https://github.com/ad3ller/oskar_15/wiki/VARS#the-reality)
-  * [Options](https://github.com/ad3ller/oskar_15/wiki/VARS#options)
-* [Writing sequence files](https://github.com/ad3ller/oskar_15/wiki/Writing-sequences)
-  * [Editor](https://github.com/ad3ller/oskar_15/wiki/Writing-sequences#editorvi)
-  * [Modder](https://github.com/ad3ller/oskar_15/wiki/Writing-sequences#moddervi)
-  * [Inject, Append and Combine](https://github.com/ad3ller/oskar_15/wiki/Writing-sequences#injectvi-appendvi-and-combinevi)
-  * [Filter](https://github.com/ad3ller/oskar_15/wiki/Writing-sequences#filtervi)
-  * [Review](https://github.com/ad3ller/oskar_15/wiki/Writing-sequences#reviewvi)
-* [Data acquisition](https://github.com/ad3ller/oskar_15/wiki/Data-Acquisition)
-  * [Attributes](https://github.com/ad3ller/oskar_15/wiki/Data-Acquisition#attributes)
-  * [Datasets](https://github.com/ad3ller/oskar_15/wiki/Data-Acquisition#datasets)
-  * [Viewing Data](https://github.com/ad3ller/oskar_15/wiki/Data-Acquisition#viewing-data)
