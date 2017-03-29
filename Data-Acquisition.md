@@ -38,7 +38,7 @@ See h5_scope.vi.  This also packages the relevant metadata (channel gain, time-b
 
 LabVIEW semaphores are used to prevent more than one vi writing to the hdf5 file at the same time.  The fake_scope.vi illustrates how this is all achieved.  fake_camera.vi is an even simpler example that just uses the generic h5_2D_stacking.vi to save directly.
 
-![DAQ](https://github.com/PositroniumSpectroscopy/oskar/blob/master/images/DAQ.png)
+![DAQ](https://github.com/ad3ller/oskar_15/blob/master/images/DAQ.png)
 
 The format for saving data depends on its shape (e.g., 1D array, 2D image) and data type (SGL, DBL, LONG, etc.).  Examples for 1D_SGl, 1D_DBL, 2D_I32, can be found in the ./tools/hdf5 folder.  These vi's expect repeat measurements to be made within a SQUID. For instance, when 1D_SGL.vi is asked to write data to an existing dataset, it will be appended as a new row.  
 
@@ -60,7 +60,7 @@ A run will produce a file called [RID]_raw.h5, which is saved to  the folder(s) 
 
 Opening this file using [HDFView](https://www.hdfgroup.org/products/java/hdfview) will reveal a structure akin to:
 
-![oskar](https://github.com/PositroniumSpectroscopy/oskar/blob/master/images/HDFView.png)
+![oskar](https://github.com/ad3ller/oskar_15/blob/master/images/HDFView.png)
 
 The top level group is the RUN and has attributes, RID, SEQ FILE, AUTHOR, and DESCRIPTION.  Each group within the RUN represents a SQUID value. This has attributes DATETIME, START, END, ACQUIRE, and all appropriate VAR settings in the form, VAR:NAME = VALUE.  REC data is similarly recorded. Each SQUID group contains all of the datasets that are associated with it (IMG, OSC_0, OSC_1, and STAT_0 in the example above), which could represent repeat measurements of 1D/ 2D data from oscilloscope channels or a camera.  Datasets can have their own attributes, which can be used to record, e.g., exposure time, amplifier gain, etc.  HDFView has basic plotting and imaging features built in.
 
