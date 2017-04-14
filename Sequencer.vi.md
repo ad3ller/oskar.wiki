@@ -6,26 +6,20 @@ A tool for conducting experimental series.
 The basic premise of Sequencer.vi is to read sequence files, which describe how hardware parameters should be changed during an experiment. The program ensures that the requested conditions ([VARS](https://github.com/ad3ller/oskar_15/wiki/VARS)) are met at the right time, and that any data acquisition software is informed of how to save data so that it can be mapped back to these conditions. Because hardware control is delegated to VAR vi's, extending control to new instruments relatively painless.
 
 ## Sequence files
-The sequence file (*.jsq) provides a means to script a simple experiment.
-
-The jsq files are stored as json and contain an array called SEQs. Each of the elements of this array are called `lines`, and these lines are clusters with two fields,
-* `Comment` (string). Does nothing but provide a way to add a comment to each line.  The comment will be displayed by sequencer.vi as it is being run.  The comment can be modified during the actual experiment to add information to the attribute record (e.g., "ignore this point"). 
+The .jsq files are stored as json and contain an array called SEQs. Each of the elements of this array are called `lines`, and these lines are clusters with two fields:
+* `Comment` (string). Displayed by sequencer.vi and can be used to add information to the attribute record (e.g., "ignore this point").
 * `VAR Array` (two column array of strings). The first column contains every VAR name relevant to a given experiment and the second column lists the corresponding values. 
 
-[Modder.vi](https://github.com/ad3ller/oskar_15/wiki/Writing-sequences#moddervi) is a program used to generate sequence files. 
-
 ## Running sequences
-The execution of a sequence constitutes an experimental run, identified by the RID. The execution of each sequence line is identified by its sequence ID (SQUID), which iterates during the course of a run.  Together the RID and SQUID are used to map data to [VARS](https://github.com/ad3ller/oskar_15/wiki/VARS).
+The execution of a sequence constitutes an experimental run, identified by the RID. The execution of each sequence line is identified by its sequence ID (SQUID), which iterates during the course of a run.  A sequence file is loaded into Sequencer.vi by entering its file path into `SEQ File` on the Run/Sequencer tab.
 
-A sequence file is loaded into Sequencer.vi by entering its file path into `SEQ File (*.osq)` on the Run/Sequencer tab. Loading a file will automatically count the number of lines and will indicate the names and values of [VARS](https://github.com/ad3ller/oskar_15/wiki/VARS) in the series; this list is updated by pressing Refresh. `Acquire` sets the amount of time that data will be recorded for per line before proceeding to the next. `Loops` sets the number of times that the sequencer should loop over the whole series.
+When `Run` is pressed a time-stamp is used to create the RID (%Y%m%d_%H%M%S). The sequencer then proceeds by demanding that the desired experimental conditions of the first line (SQUID = 1) are met, after-which it waits for the acquisition period to complete (`Elapsed > Acquire`), then it continues to the following line (SQUID = 2), and so on.
 
-When `Run` is pressed a time-stamp is used to create the RID (%Y%m%d_%H%M%S). The sequencer then reads the XML and proceeds by demanding that the desired experimental conditions of the first line (SQUID = 1) are met, after-which it waits for the acquisition period to complete (`Elapsed > Acquire`), then it continues to the following line (SQUID = 2), and so forth until all lines have been run for all requested loops.
+If `Shuffle` is selected then the lines are randomly reordered at the start of every loop.
 
-If `Shuffle` is selected then the lines are randomly reordered at the start of every loop, and successive loops will be ordered differently.
+If `SEQ File` is empty, the sequencer will not attempt to set any [VARS](https://github.com/ad3ller/oskar_15/wiki/VARS) but will otherwise run as normal.
 
-If `SEQ File (*.osq)` is empty, the sequencer will not attempt to set any [VARS](https://github.com/ad3ller/oskar_15/wiki/VARS) but will otherwise run as normal (this can be used if you just want to save data without setting anything, e.g., to monitor stability or to quickly record a few traces/ images).
-
-The `History` tab contains a list of all sequence file names and the times they were run. You can cycle `SEQ File (*.osq)` over previously ran files by hovering over it and scrolling your mouse wheel (press Refresh to reload the sequence).
+The `History` tab contains a list of all sequence file names and the times they were run. You can cycle `SEQ File (*.osq)` over previously ran files by hovering over it and scrolling your mouse wheel (press Refresh to reload the sequence).
 
 ![sequencer](https://github.com/ad3ller/oskar_15/blob/master/images/sequencer.png)
 
@@ -33,10 +27,8 @@ The `History` tab contains a list of all sequence file names and the times they
 
 Data is saved to the directory listed in the in the `Save Base` array on the _Settings_ tab of Sequencer.vi.  If more than one base is listed the data will be duplicated. 
 
-For each run a HDF5 file `./[YYYY]/[MM]/[DD]/[RID]/[RID]_raw.h5` is created. The path is distributed by Sequencer.vi using the global variable H5.  When a run is started it will raise a dialogue that allows the user to record information regarding the _Author_ and _Description_. This information is saved as attributes of the file.
+For each run a HDF5 file `./[YYYY]/[MM]/[DD]/[RID]/[RID]_raw.h5` is created. The path is distributed by Sequencer.vi using the global variable H5.  When a run is started it will raise a dialogue that allows the user to record information regarding the _Author_ and _Description_. This information is saved as attributes of the file.
 
-For each line of the sequence a group will be created in the HDF5 file, identified by the SQUID.  The [VAR](https://github.com/ad3ller/oskar_15/wiki/VARS) values corresponding to the SQUID are saved as attributes of the group.  
+For each line of the sequence a group will be created in the HDF5 file, identified by the SQUID.  The [VAR](https://github.com/ad3ller/oskar_15/wiki/VARS) values corresponding to the SQUID are saved as attributes of the group.  Measurements made during the SQUID acquisition period are saved inside of the SQUID group.  Attributes can also be written to these datasets, e.g., to record camera settings. For further information see the [data acquisition](https://github.com/ad3ller/oskar_15/wiki/Data-Acquisition) page.
 
-Measurements made during the SQUID acquisition period are saved inside of the SQUID group.  Attributes can also be written to these datasets, e.g., to record camera settings. For further information see the [data acquisition](https://github.com/ad3ller/oskar_15/wiki/Data-Acquisition) page.
-
-To prevent read/ write conflicts data acquisition programs should acquire the semaphore `hdf5` before opening the H5 file.  If you want to open and view the acquired data (e.g., using [HDFView](https://www.hdfgroup.org/products/java/hdfview/)) without aborting a run, use `PAUSE` located on the VARS tab.  This will halt the run after setting the [VARS](https://github.com/ad3ller/oskar_15/wiki/VARS) but before starting the next acquisition period.  No data is written to the file whilst `PAUSE` is pressed, therefore it should be safe to open the data file.
+To prevent read/ write conflicts data acquisition programs must acquire the semaphore `hdf5` before opening the H5 file.  If you want to open and view the acquired data (e.g., using [HDFView](https://www.hdfgroup.org/products/java/hdfview/)) without aborting a run, use `PAUSE`.  This will halt the run after setting the [VARS](https://github.com/ad3ller/oskar_15/wiki/VARS) but before starting the next acquisition period.
