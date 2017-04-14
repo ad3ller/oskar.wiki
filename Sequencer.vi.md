@@ -3,23 +3,21 @@ A tool for conducting experimental series.
 ***
 
 ## Overview
-The basic premise of Sequencer.vi is to read sequence files (see below), which describe how experimental parameters should be changed during a measurement. The program ensures that the requested conditions ([VARS](https://github.com/ad3ller/oskar_15/wiki/VARS)) are met at the right time, and that any data acquisition software is informed of how to save data so that it can be mapped back to these conditions. It is effectively the conductor of the experiment and does not perform the actual hardware communication (which is delegated to VAR vi's). This modular approach makes extending control to new instruments relatively painless.
+The basic premise of Sequencer.vi is to read sequence files, which describe how experimental parameters should be changed during a measurement. The program ensures that the requested conditions ([VARS](https://github.com/ad3ller/oskar_15/wiki/VARS)) are met at the right time, and that any data acquisition software is informed of how to save data so that it can be mapped back to these conditions. Because hardware control is delegated to VAR vi's, extending control to new instruments relatively painless.
 
 ## Sequence files
-The sequence file (*.osq) provides a means to script a simple experiment, and contains all of the configurations of the experimental variables that should be set.
+The sequence file (*.jsq) provides a means to script a simple experiment.
 
-The osq files are stored as xml and contain an array called SEQs. Each of the elements of this array are called `lines`, and these lines are simply clusters with only two fields,
-* `Comment` (string). Does nothing but provide a way to add a comment to each line.  The comment will be displayed by sequencer.vi as it is being run.  The comment can be modified during the actual experiment to add information to the attribute record (e.g., "ignore this point - laser was blocked"). 
-* `VAR Array` (two column array of strings). The first column contains every VAR name relevant to a given experiment and the second column lists the corresponding values. 
+The jsq files are stored as json and contain an array called SEQs. Each of the elements of this array are called `lines`, and these lines are clusters with two fields,
+* `Comment` (string). Does nothing but provide a way to add a comment to each line.  The comment will be displayed by sequencer.vi as it is being run.  The comment can be modified during the actual experiment to add information to the attribute record (e.g., "ignore this point"). 
+* `VAR Array` (two column array of strings). The first column contains every VAR name relevant to a given experiment and the second column lists the corresponding values. 
 
-As an example, use Editor.vi to open and view the file ./Examples/example seqs.osq. This sequence contains just two lines, each with a single VAR called PAUSE, with a value set to 1000 then 2000.
-
-[Modder.vi](https://github.com/ad3ller/oskar_15/wiki/Writing-sequences#moddervi) is a program used to easily generate sequence files that cover large parameter spaces. 
+[Modder.vi](https://github.com/ad3ller/oskar_15/wiki/Writing-sequences#moddervi) is a program used to generate sequence files. 
 
 ## Running sequences
 The execution of a sequence constitutes an experimental run, identified by the RID. The execution of each sequence line is identified by its sequence ID (SQUID), which iterates during the course of a run.  Together the RID and SQUID are used to map data to [VARS](https://github.com/ad3ller/oskar_15/wiki/VARS).
 
-A sequence file is loaded into Sequencer.vi by entering its file path into `SEQ File (*.osq)` on the Run/Sequencer tab. Loading a file will automatically count the number of lines and will indicate the names and values of [VARS](https://github.com/ad3ller/oskar_15/wiki/VARS) in the series; this list is updated by pressing Refresh. `Acquire` sets the amount of time that data will be recorded for per line before proceeding to the next. `Loops` sets the number of times that the sequencer should loop over the whole series.
+A sequence file is loaded into Sequencer.vi by entering its file path into `SEQ File (*.osq)` on the Run/Sequencer tab. Loading a file will automatically count the number of lines and will indicate the names and values of [VARS](https://github.com/ad3ller/oskar_15/wiki/VARS) in the series; this list is updated by pressing Refresh. `Acquire` sets the amount of time that data will be recorded for per line before proceeding to the next. `Loops` sets the number of times that the sequencer should loop over the whole series.
 
 When `Run` is pressed a time-stamp is used to create the RID (%Y%m%d_%H%M%S). The sequencer then reads the XML and proceeds by demanding that the desired experimental conditions of the first line (SQUID = 1) are met, after-which it waits for the acquisition period to complete (`Elapsed > Acquire`), then it continues to the following line (SQUID = 2), and so forth until all lines have been run for all requested loops.
 
