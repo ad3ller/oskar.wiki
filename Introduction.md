@@ -11,7 +11,9 @@ Essentially, oskar is a tool for running experiments, with a focus on:
 *  structuring data
 *  pairing data with metadata (attributes)
 
-The code was written by Adam Deller at University College London for experiments in laser spectroscopy of positronium. Some features are conceptually based on a program he developed at Swansea University (openseq), which was inspired by a similar system invented by Aled Isaac.  Many of the features were developed with feedback and help from Tim Mortensen. Much of the testing of oskar was done by Ben Cooper and Alberto Munoz Alonso.  HDF5 support is provided by the [h5labview](http://h5labview.sourceforge.net/) library developed by Martijn Jasperse.
+The code was written by Adam Deller at University College London for experiments in laser spectroscopy of positronium. Some features are conceptually based on a program he developed at Swansea University (openseq), which was inspired by a similar system invented by Aled Isaac.  Many of the features were developed with feedback and help from Tim Mortensen. Much of the testing of oskar was done by Ben Cooper and Alberto Munoz Alonso.  
+
+oskar_15 is a fork of [oskar](https://github.com/PositroniumSpectroscopy/oskar). HDF5 support is provided by [LIVE HDF5](http://sine.ni.com/nips/cds/view/p/lang/en/nid/212983).
 
 To make use of oskar some experience writing in G (LabVIEW code) is essential. The project is useless without control hardware and data acquisition devices, but no drivers have been included. Hardware drivers will need to be built into [VAR](https://github.com/ad3ller/oskar_15/wiki/VARS) controls that can accessed by oskar, however, this is fairly simple and examples are included.
 
