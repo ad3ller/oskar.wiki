@@ -3,7 +3,7 @@ A tool for conducting experimental series.
 ***
 
 ## Overview
-The basic premise of Sequencer.vi is to read sequence files, which describe how experimental parameters should be changed during a measurement. The program ensures that the requested conditions ([VARS](https://github.com/ad3ller/oskar_15/wiki/VARS)) are met at the right time, and that any data acquisition software is informed of how to save data so that it can be mapped back to these conditions. Because hardware control is delegated to VAR vi's, extending control to new instruments relatively painless.
+The basic premise of Sequencer.vi is to read sequence files, which describe how experimental parameters should be changed during an experiment. The program ensures that the requested conditions ([VARS](https://github.com/ad3ller/oskar_15/wiki/VARS)) are met at the right time, and that any data acquisition software is informed of how to save data so that it can be mapped back to these conditions. Because hardware control is delegated to VAR vi's, extending control to new instruments relatively painless.
 
 ## Sequence files
 The sequence file (*.jsq) provides a means to script a simple experiment.
