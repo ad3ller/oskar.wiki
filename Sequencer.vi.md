@@ -8,7 +8,7 @@ The basic premise of Sequencer.vi is to read sequence files, which describe how 
 ## Sequence files
 The .jsq files are stored as json and contain an array called SEQs. Each of the elements of this array are called `lines`, and these lines are clusters with two fields:
 * `Comment` (string). Displayed by sequencer.vi and can be used to add information to the attribute record (e.g., "ignore this point").
-* `VAR Array` (two column array of strings). The first column contains every VAR name relevant to a given experiment and the second column lists the corresponding values. 
+* `VAR Array` (two column array of strings). The first column contains every VAR name relevant to a given experiment and the second column lists the corresponding values.
 
 ## Running sequences
 The execution of a sequence constitutes an experimental run, identified by the RID. The execution of each sequence line is identified by its sequence ID (SQUID), which iterates during the course of a run.  A sequence file is loaded into Sequencer.vi by entering its file path into `SEQ File` on the Run/Sequencer tab.
@@ -21,11 +21,11 @@ If `SEQ File` is empty, the sequencer will not attempt to set any [VARS](https:/
 
 The `History` tab contains a list of all sequence file names and the times they were run. You can cycle `SEQ File (*.osq)` over previously ran files by hovering over it and scrolling your mouse wheel (press Refresh to reload the sequence).
 
-![sequencer](https://github.com/ad3ller/oskar_15/blob/master/images/sequencer.png)
+![sequencer](https://github.com/ad3ller/oskar_15/blob/master/media/sequencer.png)
 
 ## Saving data
 
-Data is saved to the directory listed in the in the `Save Base` array on the _Settings_ tab of Sequencer.vi.  If more than one base is listed the data will be duplicated. 
+Data is saved to the directory listed in the in the `Save Base` array on the _Settings_ tab of Sequencer.vi.  If more than one base is listed the data will be duplicated.
 
 For each run a HDF5 file `./[YYYY]/[MM]/[DD]/[RID]/[RID]_raw.h5` is created. The path is distributed by Sequencer.vi using the global variable H5.  When a run is started it will raise a dialogue that allows the user to record information regarding the _Author_ and _Description_. This information is saved as attributes of the file.
 

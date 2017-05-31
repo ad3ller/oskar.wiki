@@ -3,7 +3,7 @@
 ***
 
 ## The principle
-The VARs system is used to control hardware with the sequencer.  For every line of a sequence file, [Sequencer.vi](https://github.com/ad3ller/oskar_15/wiki/Sequencer.vi) broadcasts the message: 
+The VARs system is used to control hardware with the sequencer.  For every line of a sequence file, [Sequencer.vi](https://github.com/ad3ller/oskar_15/wiki/Sequencer.vi) broadcasts the message:
 > I don't care who you are or how you do it but I need each VAR from this list set to these values. Please let me know when it's done!
 
 More explicitly, for each line of a sequence there is a `VAR Array`, e.g.
@@ -17,7 +17,7 @@ More explicitly, for each line of a sequence there is a `VAR Array`, e.g.
 
 This is read by [Sequencer.vi](https://github.com/ad3ller/oskar_15/wiki/Sequencer.vi) and for each row two Boolean columns are added: _Received_ and _Set_ (both initially False), as well as the string _Option_ (see below).  This new array is passed to a global variable and can be viewed on the tab `Vars` in sequencer.vi.  For each row the sequencer waits for _Received_ to become True, then proceeds to the next row. After all VARS have been received the sequencer waits for all _Set_ values to be True (i.e., for every row of the array/ each requested VAR), before continuing to the acquisition stage.
 
-![VAR block](https://github.com/ad3ller/oskar_15/blob/master/images/vars.png)
+![VAR block](https://github.com/ad3ller/oskar_15/blob/master/media/vars.png)
 
 Separate programs with control over the hardware corresponding to each VAR must be written that can "listen" for requests from the sequencer.  The simple example of PAUSE.vi can be found in the VARS folder.  This vi listens for a VAR called PAUSE. Upon receiving the VAR from the sequencer it sets _Received_ to True, then feeds the VAR value into a wait function (in ms). After waiting for the requested amount of time it updates _Set_ to True.  In the real world, _Set_ would be changed to True after, e.g., the voltage had been changed, or the laser adjusted, etc.
 
@@ -41,7 +41,7 @@ You can make a copy of PAUSE to use as a template, change the value of VAR (i.e.
 
 Note, it is a good idea to write suitable limits for the values that can be passed to the hardware vi, just in case a bug causes a value meant for a wildly different piece of hardware to be passed, or if the sequence file was simply made with a silly value.
 
-![VAR block](https://github.com/ad3ller/oskar_15/blob/master/images/var_block.png)
+![VAR block](https://github.com/ad3ller/oskar_15/blob/master/media/var_block.png)
 
 ## Options
 

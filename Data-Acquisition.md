@@ -12,7 +12,7 @@ In both cases, semaphores are used to prevent read/ write conflicts of the singl
 ### Attributes
 Often measurements from pressure gauges or power supplies are useful for verifying if interesting "signals" are real, or just arise from drifting experimental conditions.  However, lots of precise repeat measurements of the conditions might be overkill, and a record of a single value, or the mean value, for each SQUID is often sufficient for system monitoring.  Such a measurement can be recorded into the attributes (metadata) for a SQUID group using the global variable `Rec`.
 
-`Rec` is a global variant that is wiped at the start of every SQUID acquisition period.  At the end of the acquisition period any values written to the variant will be appended to the SQUID attributes with the prefix _REC:_.  See the example rec_random.vi, which continuously generates a random number every 5 seconds.  Attributes with the same name are overwritten, thus the last value to be written during a given SQUID will be the one that is ultimately stored. 
+`Rec` is a global variant that is wiped at the start of every SQUID acquisition period.  At the end of the acquisition period any values written to the variant will be appended to the SQUID attributes with the prefix _REC:_.  See the example rec_random.vi, which continuously generates a random number every 5 seconds.  Attributes with the same name are overwritten, thus the last value to be written during a given SQUID will be the one that is ultimately stored.
 
 Arbitrarily many measurements can be added to the SQUID group's attributes in this way, so long as each has a unique name.
 
@@ -34,7 +34,7 @@ it's relatively easy to coordinate the saving of data in accordance with the sta
 
 The data acquisition programs should only save when sequencer.vi has set the global variables _Save_ AND _Running_ to True.  The global variables H5 and SQUID indicate which file and group it should write the data to.  LabVIEW semaphores are used to prevent more than one vi writing to the hdf5 file at the same time.  See the examples osc_acquire.vi and cam_acquire.vi.
 
-![DAQ](https://github.com/ad3ller/oskar_15/blob/master/images/DAQ.png)
+![DAQ](https://github.com/ad3ller/oskar_15/blob/master/media/DAQ.png)
 
 osc_acquire.vi demonstrates how cluster data can be written to a dataset.  This data structure is useful if analysis is performed in LabVIEW to determine, e.g., trigger events (time, amplitude, width), or statistical features (mean, max, min, range, FWHM).
 
@@ -48,11 +48,11 @@ Because VAR conditions are stored in each SQUID's attributes, and as data relati
 
 ### Viewing data
 
-A run will produce a file called [RID]_raw.h5, which is saved to  the folder(s) `[Base(s)]/[YYYY]/[MM]/[DD]/[RID]/'. 
+A run will produce a file called [RID]_raw.h5, which is saved to  the folder(s) `[Base(s)]/[YYYY]/[MM]/[DD]/[RID]/'.
 
 Opening this file using [HDFView](https://www.hdfgroup.org/products/java/hdfview) will reveal a structure akin to:
 
-![oskar](https://github.com/ad3ller/oskar_15/blob/master/images/HDFView.png)
+![oskar](https://github.com/ad3ller/oskar_15/blob/master/media/HDFView.png)
 
 The top level group is the RUN and has attributes, RID, SEQ FILE, AUTHOR, and DESCRIPTION.  Each group within the RUN represents a SQUID value. This has attributes DATETIME, START, END, ACQUIRE, and all appropriate VAR settings in the form, VAR:NAME = VALUE.  REC data is similarly recorded. Each SQUID group contains all of the datasets that are associated with it.  Datasets can have their own attributes, which can be used to record, e.g., exposure time, amplifier gain, etc.
 
