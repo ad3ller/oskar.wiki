@@ -1,4 +1,4 @@
-This wiki contains guides for using oskar_15 to run experiments with LabVIEW and to record data using HDF5.
+This wiki contains guides for using OSKAR to run experiments with LabVIEW and to record data using HDF5.
 
 Installation instructions are available in the README.md
 
