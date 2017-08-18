@@ -45,15 +45,17 @@ Note, it is a good idea to write suitable limits for the values that can be pass
 
 ## Options
 
-Options add flexibility to VAR control and can be used (optionally) by appending the VAR name with an underscore, e.g., VAR_OPTION (for this reason, only use underscores in VAR names when specifying options).  [Sequencer.vi](https://github.com/ad3ller/oskar_15/wiki/Sequencer.vi) splits the name at the underscore and transmits the name and option separately as individual strings.  It's up to the VAR vi to act on the option as appropriate.  For example, you could create a VAR control that can set the voltages on a channel of an AO device with VAR name `VOL'.  The option string could be interpreted as which channel (A or B) to control. In this case the VAR array would be,
+Options add flexibility to VAR control and can be used (optionally) by appending the VAR name with a question mark, e.g., VAR?OPTION (for this reason, only use question marks in VAR names when specifying options).  [Sequencer.vi](https://github.com/ad3ller/oskar_15/wiki/Sequencer.vi) splits the name at the ? and transmits the name and option separately as individual strings.  It's up to the VAR vi to act on the option as appropriate.  For example, you could create a VAR control that can set the voltages on a channel of an AO device with VAR name `VOL'.  The option string could be interpreted as which channel (A or B) to control. In this case the VAR array would be,
 
 |Name  | Value  |
 |------|--------|
-|VOL_A | 5      |
-|VOL_B | 10     |
+|VOL?A | 5      |
+|VOL?B | 10     |
 
 The vi would first set channel A to 5 V then channel B to 10 V.  
 
-This is generally better than having separate VAR vi's for each channel as it forces the order they are set and prevents interference from simultaneous attempts to communicate with one device.  The options format can be used quite efficiently even with many channels, for example, VAR_1/2/3 could be used to build an array of AO voltages but only when a specific option is received (e.g., VAR_update) will the commands be sent to the hardware.  The level of sophistication in interpreting the options depends entirely on the VAR vi, and not on the sequencer.
+This is generally better than having separate VAR vi's for each channel as it forces the order they are set and prevents interference from simultaneous attempts to communicate with one device.  The options format can be used quite efficiently even with many channels, for example, VAR?1/2/3 could be used to build an array of AO voltages but only when a specific option is received (e.g., VAR?update) will the commands be sent to the hardware.  The level of sophistication in interpreting the options depends entirely on the VAR vi, and not on the sequencer.
 
-To see how options can be used with VARS try `/Examples/example_chan.osq` with CHANNEL.vi. When testing you may avoid saving data by disabling the _Save_ option on the [Sequencer.vi](https://github.com/ad3ller/oskar_15/wiki/Sequencer.vi) front panel.
+To see how options can be used with VARS try `/Examples/example_chan.osq` with CHANNEL.vi. 
+
+When testing you may avoid saving data by disabling the _Save_ option on the [Sequencer.vi](https://github.com/ad3ller/oskar_15/wiki/Sequencer.vi) front panel.
