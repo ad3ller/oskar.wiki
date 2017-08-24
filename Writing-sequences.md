@@ -12,8 +12,8 @@ _VAR array:_
 |----------|--------|
 |VAR1      | 10     |
 |VAR2      | 20     |
-|VAR3_OPT1 | 78     |
-|VAR3_OPT2 | 65     |
+|VAR3?OPT1 | 78     |
+|VAR3?OPT2 | 65     |
 
 _Comment:_
 
