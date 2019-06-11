@@ -59,3 +59,5 @@ The top level group is the RUN and has attributes, RID, SEQ FILE, AUTHOR, and DE
 Note: the SQUID group names are strings. This is important if you wish to access a given group using, e.g., [h5py](http://www.h5py.org/).
 
 The structured format of HDF5 makes batch analysis very simple.  The ability to attach metadata makes it easy to associate measurements with experimental conditions and instrument settings.
+
+The `H5Data` class in [e11_analysis](https://github.com/ad3ller/e11_analysis) is designed for processing oskar data with python.
