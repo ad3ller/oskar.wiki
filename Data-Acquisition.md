@@ -38,6 +38,8 @@ The data acquisition programs should only save when sequencer.vi has set the glo
 
 osc_acquire.vi demonstrates how cluster data can be written to a dataset.  This data structure is useful if analysis is performed in LabVIEW to determine, e.g., trigger events (time, amplitude, width), or statistical features (mean, max, min, range, FWHM).
 
+The sequencer doesn't know (or care) what data acquisition vi's are open and running.  Those that are will save data; those that aren't won't. 
+
 Because VAR conditions are stored in each SQUID's attributes, and as data relating to a SQUID is stored within its subgroup, it's trivial to map data to the relevant VAR conditions. This assumes that data is recorded correctly, however, the individual data acquisition vi's are responsible for ensuring this (not the sequencer) and it's possible to get things  wrong.
 
 ***
